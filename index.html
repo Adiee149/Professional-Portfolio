@@ -480,6 +480,76 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
 @media (prefers-reduced-motion: reduce) {
   .scene-reveal { animation: none !important; }
 }
+
+/* Section-only motion draft. The hero has no rules in this block. */
+.project-card:first-child .project-art-flow {
+  aspect-ratio: 1.79;
+  min-height: 0;
+  border-color: #7badd264;
+  background:
+    radial-gradient(ellipse at 50% 52%, #2d588695, transparent 67%),
+    repeating-linear-gradient(0deg,#8fb8de12 0 1px,transparent 1px 19px),
+    repeating-linear-gradient(90deg,#8fb8de0e 0 1px,transparent 1px 23px), #0c192b;
+  box-shadow: inset 0 1px 0 #b8e4ff32, 0 12px 28px #040a1440;
+}
+#projects .case-plane { stroke-width: 1; vector-effect: non-scaling-stroke; }
+#projects .case-plane-rear { fill: #122743; stroke: #587fa77c; }
+#projects .case-plane-mid { fill: #172f50; stroke: #77a8ca97; }
+#projects .case-plane-front { fill: #11243d; stroke: #8abce1aa; }
+#projects .case-crosshair { fill: none; stroke: #6badd294; stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  html.case-motion-ready .case-plane {
+    transform-box: fill-box; transform-origin: center;
+  }
+  html.case-motion-ready .case-plane-rear {
+    transform: translateY(var(--case-rear-lift,0px)) scale(var(--case-plane-scale,1));
+    opacity: var(--case-rear,1);
+  }
+  html.case-motion-ready .case-plane-mid {
+    transform: translateY(var(--case-mid-lift,0px));
+    opacity: var(--case-mid,1);
+  }
+  html.case-motion-ready .project-card:first-child .art-flow-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--case-trace,1));
+  }
+  html.case-motion-ready .project-card:first-child .art-point {
+    transform-box: fill-box; transform-origin: center;
+    transform: scale(var(--case-dot,1));
+    opacity: var(--case-dot-alpha,1);
+  }
+  html.case-motion-ready #journey .career-route .route-node {
+    transform-box: fill-box; transform-origin: center;
+    transform: scale(var(--route-node-scale,1));
+    opacity: var(--route-node-alpha,1);
+  }
+  html.case-motion-ready #skills .showcase-bar {
+    transform: scaleY(var(--showcase-bar-scale,1));
+  }
+  @media (min-width: 980px) {
+    #projects .project-card:first-child .project-content {
+      min-height: clamp(32rem, 76svh, 46rem);
+      padding: clamp(2rem, 4.15vw, 3.9rem);
+      grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);
+      grid-template-rows: auto auto auto auto auto;
+      align-content: stretch;
+      align-items: center;
+      row-gap: clamp(.6rem, 1.4vw, 1.3rem);
+    }
+    #projects .project-card:first-child .project-art-flow {
+      position: sticky;
+      top: calc(var(--nav-height) + clamp(1rem, 6vh, 3.4rem));
+      align-self: start;
+      height: auto;
+      min-height: 0;
+      margin-top: .15rem;
+    }
+    #projects .project-card:first-child .project-metrics {
+      padding-block: .9rem;
+      border-block: 1px solid var(--line);
+    }
+  }
+}
     </style>
 </head>
 <body>
@@ -679,6 +749,12 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                 <div class="project-card" data-category="engineering analytics modeling">
                     <div class="project-content">
                         <svg class="project-art project-art-flow" viewBox="0 0 360 112" aria-hidden="true">
+                            <g class="case-depth-planes" aria-hidden="true">
+                                <rect class="case-plane case-plane-rear" x="39" y="4" width="278" height="91" rx="10"/>
+                                <rect class="case-plane case-plane-mid" x="25" y="8" width="310" height="92" rx="10"/>
+                                <rect class="case-plane case-plane-front" x="12" y="13" width="336" height="92" rx="10"/>
+                                <path class="case-crosshair" d="M25 28v-5h5m300 0h5v5M25 91v5h5m300 0h5v-5"/>
+                            </g>
                             <path class="art-guide" d="M20 88H340M20 56H340M20 24H340"/>
                             <path class="art-flow-line" d="M28 72C67 72 61 39 105 39S147 78 183 62s39-36 70-29 38 19 79-10"/>
                             <circle class="art-point" cx="28" cy="72" r="4"/>
@@ -1277,6 +1353,87 @@ if (navContainer && menuToggle) {
     document.addEventListener("visibilitychange",queuePaint);
     preference.addEventListener?.("change",start);
     start();
+})();
+
+
+/* The focal Work sequence and quieter accents in Journey/Skills only. */
+(() => {
+  const card = document.querySelector("#projects .project-card:first-child");
+  const art = card?.querySelector(".project-art-flow");
+  const route = document.querySelector("#journey .career-route");
+  const skills = document.querySelector("#skills .showcase-visual");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!card || !art || !route || !skills || !("IntersectionObserver" in window)) return;
+  const client = matchMedia("(min-width: 980px)");
+  const live = new Set();
+  const points = [...art.querySelectorAll(".art-point")];
+  const nodes = [...route.querySelectorAll(".route-node")];
+  const bars = [...skills.querySelectorAll(".showcase-bar")];
+  let raf = 0;
+  const cap = p => Math.max(0,Math.min(1,p));
+  const stage = (p,a,b) => {const t=cap((p-a)/(b-a));return t*t*(3-2*t);};
+  const put = (el,key,v,suffix="") => el.style.setProperty(key,v.toFixed(3)+suffix);
+  function paint(){
+    raf=0;
+    if(document.hidden || reduce.matches) return;
+    const vh=innerHeight;
+    if(live.has(card) && !card.hidden) {
+      const box=card.getBoundingClientRect();
+      // Base progress on the card: its diagram can be sticky without feeding back.
+      const p=cap((vh*.95-box.top)/(vh*(client.matches ? .91 : .62)));
+      const rear=stage(p,0,.3),mid=stage(p,.12,.48),trace=stage(p,.21,.83);
+      put(art,"--case-rear",.38+.62*rear);
+      put(art,"--case-mid",.3+.7*mid);
+      put(art,"--case-plane-scale",.91+.09*rear);
+      put(art,"--case-rear-lift",13*(1-rear),"px");
+      put(art,"--case-mid-lift",9*(1-mid),"px");
+      put(art,"--case-trace",trace);
+      points.forEach((point,i)=>{
+        const d=stage(p,.29+i*.112,.47+i*.112);
+        put(point,"--case-dot",.36+.64*d);
+        put(point,"--case-dot-alpha",d);
+      });
+    }
+    if(live.has(route)){
+      const p=cap((vh*.91-route.getBoundingClientRect().top)/(vh*.53));
+      nodes.forEach((n,i)=>{
+        const a=stage(p,i*.22,Math.min(1,i*.22+.23));
+        put(n,"--route-node-scale",.57+.43*a);
+        put(n,"--route-node-alpha",.32+.68*a);
+      });
+    }
+    if(live.has(skills)){
+      const p=cap((vh*.92-skills.getBoundingClientRect().top)/(vh*.55));
+      bars.forEach((bar,i)=>{
+        const a=stage(p,i*.075,.29+i*.109);
+        put(bar,"--showcase-bar-scale",.12+.88*a);
+      });
+    }
+  }
+  function queue(){
+    if(!raf && live.size && !reduce.matches && !document.hidden) raf=requestAnimationFrame(paint);
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const e of entries) {
+      if(e.isIntersecting) live.add(e.target); else live.delete(e.target);
+    }
+    queue();
+  },{rootMargin:"120px 0px"});
+  function start(){
+    document.documentElement.classList.toggle("case-motion-ready",!reduce.matches);
+    for(const item of [card,route,skills]) {
+      if(reduce.matches){observer.unobserve(item);live.delete(item);}
+      else observer.observe(item);
+    }
+    if(reduce.matches && raf){cancelAnimationFrame(raf);raf=0;}
+    queue();
+  }
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue,{passive:true});
+  document.addEventListener("visibilitychange",queue);
+  document.querySelector("#projects .filter-container")?.addEventListener("click",queue);
+  reduce.addEventListener?.("change",start);
+  start();
 })();
 
     </script>
