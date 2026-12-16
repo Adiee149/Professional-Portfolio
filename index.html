@@ -386,6 +386,53 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
 @media (min-width: 821px) {
   .hero-title > span { font-size: .82em; white-space: nowrap; }
 }
+
+/* Restore the live composition: portrait centered in the hero, not in a card. */
+#hero { padding: 0; overflow: clip; min-height: 0; }
+#hero::before {
+  background: radial-gradient(ellipse at 50% 34%, #20406b60, transparent 55%),
+              linear-gradient(180deg, #101928 0, #0b1017 100%);
+}
+#hero .hero-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "portrait" "copy";
+  grid-template-rows: minmax(0, 1fr) auto; position: relative; align-items: end;
+  min-height: clamp(690px, calc(100svh - var(--nav-height)), 820px); gap: 0;
+}
+#hero .hero-visual {
+  grid-area: portrait; align-self: start; justify-self: center; width: min(100%, 45rem);
+  aspect-ratio: auto; height: clamp(31rem, 61vh, 38rem); margin-top: .55rem;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+#hero .hero-visual::before {
+  inset: 5% 0 7%; border: 0; border-radius: 0;
+  background: repeating-linear-gradient(0deg, #6cbfff10 0 1px, transparent 1px 32px),
+              repeating-linear-gradient(90deg, #6cbfff0e 0 1px, transparent 1px 32px);
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 4%, #0009 37%, transparent 70%);
+}
+#hero .hero-visual::after { display: none; }
+#hero .portrait-frame {
+  inset: 8% 6% 0; mask-image: linear-gradient(to bottom,#000 0%,#000 53%,#000d 65%,#0005 84%,transparent 98%);
+}
+#hero .portrait-image { object-position: center top; }
+#hero .hero-content {
+  grid-area: copy; z-index: 8; position: relative; display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, .87fr); align-items: end;
+  gap: clamp(1.5rem, 6vw, 6rem); padding: 0 0 clamp(1.8rem, 5vh, 3.2rem); margin-top: -3.6rem;
+}
+#hero .hero-title { max-width: 18ch; margin: .72rem 0 0; font-size: clamp(2.45rem, 4.65vw, 4.45rem); text-wrap: balance; }
+#hero .hero-title > span { font-size: .91em; white-space: normal; }
+#hero .hero-detail { padding-left: 1.15rem; border-left: 1px solid var(--line-strong); }
+#hero .hero-summary { margin-bottom: 1rem; font-size: .9rem; }
+#hero .hero-credentials { margin-top: .95rem; padding-top: .65rem; }
+@media (max-width: 760px) {
+  #hero .hero-layout { min-height: 0; grid-template-rows: auto auto; width: min(100% - 2 * var(--gutter), 34rem); }
+  #hero .hero-visual { height: clamp(288px, 82vw, 390px); width: 100%; margin-top: .15rem; }
+  #hero .portrait-frame { inset: 2.5% 1% 0; mask-image: linear-gradient(to bottom,#000 0%,#000 56%,#0009 77%,transparent 99%); }
+  #hero .hero-content { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: -.7rem; padding-bottom: 2.7rem; }
+  #hero .hero-copy, #hero .hero-detail { grid-area: auto; }
+  #hero .hero-detail { border-left: none; padding-left: 0; }
+  #hero .hero-title { font-size: clamp(2.35rem, 9vw, 3.9rem); }
+}
     </style>
 </head>
 <body>
