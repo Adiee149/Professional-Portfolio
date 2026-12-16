@@ -550,6 +550,147 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
     }
   }
 }
+
+/* A common instrument-inspired motion language, scoped below the approved hero. */
+:is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact) {
+  --chapter-p: 0;
+  --chapter-tint: #2c7397;
+  --chapter-lift: 0px;
+  position: relative; isolation: isolate;
+}
+#journey { --chapter-tint: #5f75d0; }
+#experience { --chapter-tint: #367da5; }
+#projects { --chapter-tint: #417fc1; }
+#mindset { --chapter-tint: #357f86; }
+#skills { --chapter-tint: #4b75bb; }
+#credentials { --chapter-tint: #4f76ad; }
+#contact { --chapter-tint: #4b8db0; }
+:is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact)::before {
+  content: ""; display: block; position: absolute; z-index: -1; inset: 0;
+  overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at 86% 34%, color-mix(in srgb,var(--chapter-tint) 24%,transparent),transparent 56%),
+              repeating-linear-gradient(90deg,#9acfff08 0 1px,transparent 1px 88px);
+  mask-image: linear-gradient(90deg,transparent,#000 58%),linear-gradient(0deg,transparent,#000 30%,#000 76%,transparent);
+  mask-composite: intersect;
+}
+:is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact)::after {
+  content: ""; position: absolute; top: 0; left: var(--gutter); width: min(46vw,29rem); height: 1px;
+  background: linear-gradient(90deg,#b1dcf7b0,#7aaceb40,transparent); opacity: var(--chapter-beam,.34);
+  transform: scaleX(var(--chapter-p,1)); transform-origin: left; pointer-events:none;
+}
+#navbar::after {
+  content:""; position:absolute; z-index:10; pointer-events:none; bottom:-1px; left:0; right:0; height:2px;
+  transform:scaleX(var(--read-progress,0)); transform-origin:left; background:linear-gradient(90deg,#467bb372,#b5d9ff);
+}
+.nav-link[aria-current="location"] { color:#d7eeff; }
+.nav-link[aria-current="location"]::after { content:""; width:.25rem; height:.25rem; margin-left:.35rem; border-radius:50%; background:#a7d8f4; }
+#about .stat-card, #journey .career-card, #mindset .arch-node, #skills .skill-category {
+  position:relative; isolation:isolate;
+  padding:clamp(.75rem,2vw,1.2rem);
+  border:1px solid #50698258; border-radius:.72rem;
+  background:linear-gradient(148deg,#2439525c,#111a279e 75%);
+  transition:background-color 180ms,border-color 180ms,box-shadow 180ms,transform 180ms;
+  min-width:0;
+}
+#about .about-stats, #journey .career-milestones, #mindset .architecture-flow { gap:.6rem; }
+#skills .skills-grid { gap:.65rem; }
+#about .stat-card[data-selected], #journey .career-card[data-selected], #mindset .arch-node[data-selected], #skills .skill-category[data-selected] {
+  border-color:#9cd0f5b0; background:linear-gradient(142deg,#2d5076c4,#182a41 80%);
+  box-shadow:inset 0 1px 0 #d9efff24, 0 0 22px #669efd20;
+}
+.scene-choice {
+  cursor:pointer; position:absolute; z-index:3; inset:0; width:100%; height:100%;
+  background:none; border:0; padding:0; border-radius:inherit;
+}
+.scene-choice:hover { background:#a9d6ff0a; }
+.scene-choice:focus-visible { outline-offset:2px; }
+.career-route .route-node[data-selected] { fill:#d3f1ff; stroke:#79b9e6; stroke-width:3; }
+#mindset .architecture-flow { position:relative; }
+#mindset .architecture-flow::after {
+  content:""; position:absolute; height:2px; top:-.62rem; left:0; right:0;
+  background:linear-gradient(90deg,#4f93c259,#bae1f9); transform:scaleX(var(--flow-progress,.25)); transform-origin:left;
+  transition:transform 320ms cubic-bezier(.2,.7,.25,1); pointer-events:none;
+}
+#experience .experience-card { position:relative; isolation:isolate; }
+#experience .exp-bullets { --evidence-progress:0; display:grid; gap:.42rem; padding:0; list-style:none; }
+#experience .exp-bullets li {
+  position:relative; margin:0; padding:.48rem .65rem .48rem 1.5rem;
+  border-left:1px solid #7dacd638; background:linear-gradient(90deg,#96bce80b,transparent 92%);
+}
+#experience .exp-bullets li::before {
+  content:""; position:absolute; inset:.98rem auto auto .52rem;
+  width:.28rem; height:.28rem; border:1px solid #9ac9e3; border-radius:50%;
+}
+#skills .showcase-visual { transition:background-color 200ms,filter 200ms; }
+#skills .showcase-visual[data-lane="0"] .showcase-outline:nth-of-type(1),
+#skills .showcase-visual[data-lane="1"] .showcase-outline:nth-of-type(2),
+#skills .showcase-visual[data-lane="2"] .showcase-outline:nth-of-type(3) { fill:#2e537a; stroke:#acdafe; }
+#skills .showcase-visual[data-lane="3"] .showcase-curve { stroke:#e2f5ff; stroke-width:2.1; }
+#skills .showcase-visual[data-lane] .showcase-point { fill:#d7f1ff; }
+#credentials .knowledge-link, #contact .contact-container {
+  background:
+    radial-gradient(ellipse at var(--pointer-x,70%) var(--pointer-y,22%),#3a72a046,transparent 66%),
+    linear-gradient(145deg,#182b43,#101922);
+  border:1px solid #6e9dc15a; border-radius:1rem;
+}
+#contact .contact-container { padding:clamp(1.4rem,6vw,4.2rem) clamp(1.1rem,4.4vw,3rem); }
+#contact :is(.btn,.hero-work-link) { transition:background-color 150ms,border-color 150ms,transform 180ms; }
+#contact .btn:hover { transform:translateY(-3px); }
+
+/* Project field guide: actual controls, not clickable-looking static cards. */
+#projects .project-content { position:relative; }
+.project-open {
+  position:absolute; z-index:3; top:.6rem; right:.6rem; width:2.75rem; height:2.75rem;
+  display:grid; place-items:center; padding:0; border:1px solid #8fbbdb79; border-radius:.6rem;
+  color:#ccecff; background:#101c2eed; cursor:pointer;
+}
+.project-open:hover { border-color:#c1e5ff; background:#274768; }
+.project-open svg { width:.95rem; height:.95rem; stroke:currentColor; stroke-width:1.6; fill:none; }
+.project-drawer {
+  width:min(94vw,42rem); max-height:min(90svh,48rem); overflow:auto; padding:0;
+  color:var(--ink); background:linear-gradient(153deg,#1c334e,#101927);
+  border:1px solid #719bc181; border-radius:1rem; box-shadow:0 30px 98px #020611b0;
+}
+.project-drawer::backdrop { background:#070d18ce; backdrop-filter:blur(5px); }
+.project-drawer .project-content { display:block; padding:clamp(1.1rem,4vw,2rem); }
+.project-drawer .project-content .project-art { margin:.75rem 0 1rem; transform:none; }
+.project-drawer .project-title-copy { margin:.5rem 0 .8rem; }
+.project-drawer .project-open { position:sticky; top:.55rem; margin:.55rem .6rem -2.8rem auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .chapter-motion .chapter-reveal { animation:chapter-come-in 730ms cubic-bezier(.18,.65,.27,1) both; animation-delay:var(--arrival-delay,0ms); }
+  .chapter-motion .chapter-reveal:focus-within { animation:none; }
+  @keyframes chapter-come-in {
+    from { opacity:.59; transform:perspective(850px) translate3d(0,28px,-32px) rotateX(5deg); }
+    to { opacity:1; transform:none; }
+  }
+  .chapter-motion :is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact)::before { transform:translateY(var(--chapter-lift)); }
+  .chapter-motion #experience .exp-bullets li::before { opacity:var(--evidence-visibility,.42); }
+  .chapter-motion #experience .exp-bullets li { border-left-color:color-mix(in srgb,#a1d7fb calc(var(--evidence-visibility,.42) * 70%),#38536e); }
+  .chapter-motion #journey .career-route .route-node { transform-box:fill-box; transform-origin:center; transform:scale(var(--route-node-scale,1)); }
+  .chapter-motion #skills .showcase-bar { transform:scaleY(var(--showcase-bar-scale,1)); }
+  .project-drawer[open] { animation:drawer-arrive 290ms cubic-bezier(.22,.7,.3,1) both; }
+  @keyframes drawer-arrive { from { opacity:.72; transform:translateY(14px) scale(.98); } to { opacity:1; transform:none; } }
+}
+@media (max-width:620px) {
+  #about .stat-card, #journey .career-card, #mindset .arch-node, #skills .skill-category { padding:.72rem; }
+  #journey .career-card p { font-size:.81rem; }
+  #contact .contact-container { width:calc(100% - 2 * var(--gutter)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #mindset .architecture-flow::after,.project-drawer { animation:none !important; transition:none !important; }
+}
+
+.scene-choice::after {
+  content:""; position:absolute; top:.51rem; right:.52rem; width:.53rem; height:.53rem;
+  background:linear-gradient(#8cb6d1,#8cb6d1) center / 100% 1px no-repeat,
+             linear-gradient(#8cb6d1,#8cb6d1) center / 1px 100% no-repeat;
+  opacity:.73;
+}
+.scene-choice[aria-pressed="true"]::after { background:linear-gradient(#d1ecff,#d1ecff) center / 100% 1px no-repeat; }
+@media(prefers-reduced-motion:reduce) {
+  :is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact)::after { transform:none; }
+  #contact .btn:hover { transform:none; }
+}
     </style>
 </head>
 <body>
@@ -1267,173 +1408,202 @@ if (navContainer && menuToggle) {
 })();
 
 
-/* Track just the visible storytelling scenes. Keep nav, text and scroll native. */
+/* One below-the-fold controller: native scrolling, touch and keyboard controls. */
 (() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    if (!("IntersectionObserver" in window)) return;
-    const sections = [...document.querySelectorAll("#journey, #projects, #skills")];
-    const targets = {
-      journey: ".career-card",
-      projects: ".project-card",
-      skills: ".showcase-panel, .showcase-stat, .skill-category"
-    };
-    const active = new Set();
-    let frame = 0;
-    const cap = n => Math.min(1, Math.max(0,n));
-    document.querySelectorAll(".project-art .art-flow-line, .showcase-visual .showcase-curve").forEach(p=>p.setAttribute("pathLength","1"));
+    const chapters=[...document.querySelectorAll("#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact")];
+    const nav=document.querySelector("#navbar");
+    const navLinks=[...document.querySelectorAll("#nav-menu .nav-link")];
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+    const fine=matchMedia("(hover: hover) and (pointer: fine)");
+    const wide=matchMedia("(min-width: 980px)");
+    const cap=n=>Math.max(0,Math.min(1,n));
+    const step=(p,a,b)=>{const t=cap((p-a)/(b-a));return t*t*(3-2*t)};
+    const put=(el,key,value,unit="")=>{if(el)el.style.setProperty(key,value.toFixed(3)+unit)};
+    const match=(ch,sel)=>ch.querySelector(sel);
+    const stage=(top,vh,entry=.91,span=.57)=>cap((vh*entry-top)/(vh*span));
+    const flags="#about .stat-card, #journey .career-card, #experience .experience-card, #projects .project-card, #mindset .arch-node, #skills .showcase-panel, #skills .skill-category, #credentials .knowledge-link, #contact .contact-container";
+    const items=[...new Set([...document.querySelectorAll(flags),...chapters.map(ch=>ch.querySelector(".section-title, h2")).filter(Boolean)])];
+    const live=new Set();
+    let raf=0;
+    let current="";
+    let selectedFlow=-1;
 
-    function paintScenes() {
-        frame = 0;
-        if (preference.matches || document.hidden) return;
-        const vh = window.innerHeight;
-        for (const section of active) {
-            if (section.id === "journey") {
-                const route = section.querySelector(".career-route");
-                const top = route.getBoundingClientRect().top;
-                const p = cap((vh*.91 - top)/(vh*.53));
-                route.style.setProperty("--scene-progress",p.toFixed(3));
-            } else if (section.id === "projects") {
-                section.querySelectorAll(".project-card:not([hidden]) .project-art").forEach((art,i)=>{
-                    const box = art.parentElement.getBoundingClientRect();
-                    const p = cap((vh*.9-box.top)/(vh*.57));
-                    art.style.setProperty("--scene-progress",p.toFixed(3));
-                    art.style.setProperty("--scene-lift",((1-p)*11).toFixed(1)+"px");
-                    art.style.setProperty("--scene-pitch",((1-p)*10).toFixed(2)+"deg");
-                    art.style.setProperty("--scene-yaw",((1-p)*(i%2?-7:7)).toFixed(2)+"deg");
-                });
-            } else {
-                const art = section.querySelector(".showcase-visual");
-                const p = cap((vh*.89-art.getBoundingClientRect().top)/(vh*.52));
-                art.style.setProperty("--scene-progress",p.toFixed(3));
-            }
-        }
+    document.querySelectorAll("#projects .art-flow-line,#skills .showcase-curve").forEach(el=>el.setAttribute("pathLength","1"));
+    function selections(section,selector,label,kind,handle){
+      const cards=Array.from(document.querySelectorAll(section+" "+selector));
+      let selected=-1;
+      cards.forEach((card,i)=>{
+        const title=card.querySelector(label)?.textContent.trim();
+        if(!title)return;
+        const button=document.createElement("button");
+        button.type="button";button.className="scene-choice";
+        button.setAttribute("aria-label", kind+": "+title);
+        button.setAttribute("aria-pressed","false");
+        button.addEventListener("click",()=>{
+          selected=selected===i?-1:i;
+          cards.forEach((item,k)=>{
+            item.toggleAttribute("data-selected",k===selected);
+            item.querySelector(".scene-choice")?.setAttribute("aria-pressed",String(k===selected));
+          });
+          if(handle)handle(selected);
+        });
+        card.append(button);
+      });
     }
-    function queuePaint() {
-        if (!frame && active.size && !preference.matches && !document.hidden) {
-            frame=requestAnimationFrame(paintScenes);
-        }
+    selections("#about",".stat-card",".stat-label","Highlight");
+    selections("#journey",".career-card","h3","Highlight milestone",i=>{
+      const nodes=document.querySelectorAll("#journey .route-node");
+      nodes.forEach((node,k)=>node.toggleAttribute("data-selected",k===i));
+    });
+    selections("#mindset",".arch-node","h4","Highlight step",i=>{
+      selectedFlow=i;
+      const flow=document.querySelector("#mindset .architecture-flow");
+      put(flow,"--flow-progress",i<0 ? .25 : (i+1)/4);
+      queue();
+    });
+    selections("#skills",".skill-category","h3","Highlight skill path",i=>{
+      const v=document.querySelector("#skills .showcase-visual");
+      if(i<0)v?.removeAttribute("data-lane");else v?.setAttribute("data-lane",String(i));
+    });
+
+    if(typeof HTMLDialogElement!=="undefined" && typeof HTMLDialogElement.prototype.showModal==="function"){
+      const drawer=document.createElement("dialog");drawer.className="project-drawer";drawer.setAttribute("aria-labelledby","project-drawer-title");
+      const close=document.createElement("button"),body=document.createElement("div");
+      close.className="project-open";close.type="button";close.setAttribute("aria-label","Close project");
+      close.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>';
+      drawer.append(close,body);document.body.append(drawer);
+      let opener=null;
+      close.addEventListener("click",()=>drawer.close());
+      drawer.addEventListener("click",event=>{
+        if(event.target!==drawer)return;
+        const r=drawer.getBoundingClientRect();
+        if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)drawer.close();
+      });
+      drawer.addEventListener("close",()=>{body.replaceChildren();opener?.focus({preventScroll:true});opener=null});
+      document.querySelectorAll("#projects .project-card").forEach(card=>{
+        const panel=card.querySelector(".project-content"),heading=panel?.querySelector("h3");
+        if(!heading)return;
+        const btn=document.createElement("button");btn.className="project-open";btn.type="button";
+        btn.setAttribute("aria-label","Open project: "+heading.textContent.trim());btn.setAttribute("aria-haspopup","dialog");
+        btn.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6M9 17H3v-6M17 3l-6 6m-8 8 6-6"/></svg>';
+        btn.addEventListener("click",()=>{
+          opener=btn;
+          const details=panel.cloneNode(true);
+          details.querySelector(".project-open")?.remove();
+          const title=details.querySelector("h3");title.id="project-drawer-title";title.classList.add("project-title-copy");
+          body.replaceChildren(details);drawer.showModal();close.focus();
+        });
+        panel.append(btn);
+      });
     }
-    const scenes = new IntersectionObserver(entries=>{
-        for (const e of entries) {
-            if(e.isIntersecting) active.add(e.target);
-            else active.delete(e.target);
-        }
-        queuePaint();
-    },{rootMargin:"120px 0px"});
-    const arrivals = new IntersectionObserver(entries=>{
-      if(preference.matches) return;
-      for(const e of entries){
-        if(!e.isIntersecting || e.target.hidden) continue;
-        e.target.classList.add("scene-reveal");
-        arrivals.unobserve(e.target);
+    document.querySelectorAll("#credentials .knowledge-link,#contact .contact-container").forEach(el=>{
+      el.addEventListener("pointermove",event=>{
+        if(!fine.matches||reduce.matches)return;
+        const r=el.getBoundingClientRect();
+        put(el,"--pointer-x",cap((event.clientX-r.left)/r.width)*100,"%");
+        put(el,"--pointer-y",cap((event.clientY-r.top)/r.height)*100,"%");
+      },{passive:true});
+      el.addEventListener("pointerleave",()=>{el.style.removeProperty("--pointer-x");el.style.removeProperty("--pointer-y")},{passive:true});
+    });
+
+    function drawProject(ch,vh){
+      const cards=[...ch.querySelectorAll(".project-card:not([hidden])")];
+      cards.forEach((card,i)=>{
+        const art=card.querySelector(".project-art");
+        if(!art)return;
+        const box=card.getBoundingClientRect();
+        const p=stage(box.top,vh,.93,.61);
+        put(art,"--scene-progress",p);
+        put(art,"--scene-lift",(1-p)*17,"px");
+        put(art,"--scene-pitch",(1-p)*12,"deg");
+        put(art,"--scene-yaw",(1-p)*(i%2?-9:9),"deg");
+        if(!card.matches(":first-child"))return;
+        const t=stage(box.top,vh,.97,wide.matches ? .84 : .62);
+        const rear=step(t,0,.3),mid=step(t,.12,.48);
+        put(art,"--case-rear",.44+.56*rear);put(art,"--case-mid",.43+.57*mid);
+        put(art,"--case-plane-scale",.89+.11*rear);put(art,"--case-rear-lift",16*(1-rear),"px");put(art,"--case-mid-lift",10*(1-mid),"px");
+        put(art,"--case-trace",step(t,.18,.81));
+        art.querySelectorAll(".art-point").forEach((a,k)=>{
+          const d=step(t,.25+k*.12,.48+k*.12);
+          put(a,"--case-dot",.3+.7*d);put(a,"--case-dot-alpha",d);
+        });
+      });
+    }
+    function drawChapter(ch,p,vh){
+      put(ch,"--chapter-p",Math.max(.06,p));
+      put(ch,"--chapter-lift",(1-p)*17,"px");put(ch,"--chapter-beam",.32+.28*p);
+      if(ch.id==="journey"){
+        const route=match(ch,".career-route");const q=stage(route.getBoundingClientRect().top,vh,.94,.62);
+        put(route,"--scene-progress",q);
+        route.querySelectorAll(".route-node").forEach((node,i)=>{
+          const a=step(q,i*.22,Math.min(1,i*.22+.24));
+          put(node,"--route-node-scale",.57+.43*a);put(node,"--route-node-alpha",.35+.65*a);
+        });
+      } else if(ch.id==="experience"){
+        ch.querySelectorAll(".exp-bullets li").forEach(li=>put(li,"--evidence-visibility",.42+.58*stage(li.getBoundingClientRect().top,vh,.87,.4)));
+      } else if(ch.id==="projects")drawProject(ch,vh);
+      else if(ch.id==="mindset"&&selectedFlow<0){
+        const flow=match(ch,".architecture-flow");put(flow,"--flow-progress",.15+.85*stage(flow.getBoundingClientRect().top,vh,.91,.58));
+      } else if(ch.id==="skills"){
+        const a=match(ch,".showcase-visual");const q=stage(a.getBoundingClientRect().top,vh,.93,.56);
+        put(a,"--scene-progress",q);
+        a.querySelectorAll(".showcase-bar").forEach((bar,i)=>put(bar,"--showcase-bar-scale",.16+.84*step(q,i*.073,.29+i*.11)));
       }
-    },{threshold:.14});
+    }
 
-    function start(){
-        document.documentElement.classList.toggle("motion-ready", !preference.matches);
-        for(const s of sections) {
-            scenes.unobserve(s);
-            if(preference.matches) active.delete(s);
-            else scenes.observe(s);
-            s.querySelectorAll(targets[s.id]).forEach((item,i)=>{
-                arrivals.unobserve(item);
-                if(preference.matches) item.classList.remove("scene-reveal");
-                else if(!item.classList.contains("scene-reveal")){
-                    item.style.setProperty("--scene-delay",(i%4)*65+"ms");
-                    arrivals.observe(item);
-                }
-            });
+    function paint(){
+      raf=0;
+      if(document.hidden)return;
+      const vh=innerHeight, metrics=chapters.map(ch=>[ch,ch.getBoundingClientRect()]);
+      const first=metrics[0]?.[1],last=metrics.at(-1)?.[1];
+      if(!first||!last)return;
+      const progress=cap((-first.top+vh*.26)/Math.max(1,last.bottom-first.top-vh*.51));
+      put(nav,"--read-progress",progress);
+      let active="";
+      for(const [ch,r] of metrics) {
+        if(r.top<=vh*.36 && r.bottom>vh*.25) {
+          const mapped={about:"about",journey:"about",experience:"experience",projects:"projects",mindset:"projects",skills:"projects",credentials:"credentials",contact:"contact"};
+          active=mapped[ch.id];
         }
-        if(preference.matches && frame){cancelAnimationFrame(frame);frame=0;}
-        queuePaint();
+        if(!reduce.matches && live.has(ch))drawChapter(ch,stage(r.top,vh,.96,.54),vh);
+      }
+      if(active!==current){
+        current=active;
+        navLinks.forEach(link=>{
+          if(link.hash==="#"+active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+        });
+      }
     }
-    document.querySelector(".filter-container")?.addEventListener("click",queuePaint);
-    window.addEventListener("scroll",queuePaint,{passive:true});
-    window.addEventListener("resize",queuePaint,{passive:true});
-    document.addEventListener("visibilitychange",queuePaint);
-    preference.addEventListener?.("change",start);
-    start();
-})();
-
-
-/* The focal Work sequence and quieter accents in Journey/Skills only. */
-(() => {
-  const card = document.querySelector("#projects .project-card:first-child");
-  const art = card?.querySelector(".project-art-flow");
-  const route = document.querySelector("#journey .career-route");
-  const skills = document.querySelector("#skills .showcase-visual");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!card || !art || !route || !skills || !("IntersectionObserver" in window)) return;
-  const client = matchMedia("(min-width: 980px)");
-  const live = new Set();
-  const points = [...art.querySelectorAll(".art-point")];
-  const nodes = [...route.querySelectorAll(".route-node")];
-  const bars = [...skills.querySelectorAll(".showcase-bar")];
-  let raf = 0;
-  const cap = p => Math.max(0,Math.min(1,p));
-  const stage = (p,a,b) => {const t=cap((p-a)/(b-a));return t*t*(3-2*t);};
-  const put = (el,key,v,suffix="") => el.style.setProperty(key,v.toFixed(3)+suffix);
-  function paint(){
-    raf=0;
-    if(document.hidden || reduce.matches) return;
-    const vh=innerHeight;
-    if(live.has(card) && !card.hidden) {
-      const box=card.getBoundingClientRect();
-      // Base progress on the card: its diagram can be sticky without feeding back.
-      const p=cap((vh*.95-box.top)/(vh*(client.matches ? .91 : .62)));
-      const rear=stage(p,0,.3),mid=stage(p,.12,.48),trace=stage(p,.21,.83);
-      put(art,"--case-rear",.38+.62*rear);
-      put(art,"--case-mid",.3+.7*mid);
-      put(art,"--case-plane-scale",.91+.09*rear);
-      put(art,"--case-rear-lift",13*(1-rear),"px");
-      put(art,"--case-mid-lift",9*(1-mid),"px");
-      put(art,"--case-trace",trace);
-      points.forEach((point,i)=>{
-        const d=stage(p,.29+i*.112,.47+i*.112);
-        put(point,"--case-dot",.36+.64*d);
-        put(point,"--case-dot-alpha",d);
-      });
+    function queue(){if(!raf&&!document.hidden)raf=requestAnimationFrame(paint)}
+    if("IntersectionObserver" in window){
+      const sections=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(entry.isIntersecting)live.add(entry.target);else live.delete(entry.target);
+        }
+        queue();
+      },{rootMargin:"160px 0px"});
+      chapters.forEach(ch=>sections.observe(ch));
+      const arrivals=new IntersectionObserver(entries=>{
+        if(reduce.matches)return;
+        for(const e of entries)if(e.isIntersecting){
+          e.target.classList.add("chapter-reveal");
+          arrivals.unobserve(e.target);
+        }
+      },{threshold:.12});
+      items.forEach((el,i)=>{put(el,"--arrival-delay",(i%4)*46,"ms");arrivals.observe(el)});
     }
-    if(live.has(route)){
-      const p=cap((vh*.91-route.getBoundingClientRect().top)/(vh*.53));
-      nodes.forEach((n,i)=>{
-        const a=stage(p,i*.22,Math.min(1,i*.22+.23));
-        put(n,"--route-node-scale",.57+.43*a);
-        put(n,"--route-node-alpha",.32+.68*a);
-      });
+    function sync(){
+      const enable=!reduce.matches&&"IntersectionObserver" in window;
+      ["motion-ready","chapter-motion","case-motion-ready"].forEach(k=>document.documentElement.classList.toggle(k,enable));
+      if(!enable)items.forEach(el=>el.classList.remove("chapter-reveal"));
+      queue();
     }
-    if(live.has(skills)){
-      const p=cap((vh*.92-skills.getBoundingClientRect().top)/(vh*.55));
-      bars.forEach((bar,i)=>{
-        const a=stage(p,i*.075,.29+i*.109);
-        put(bar,"--showcase-bar-scale",.12+.88*a);
-      });
-    }
-  }
-  function queue(){
-    if(!raf && live.size && !reduce.matches && !document.hidden) raf=requestAnimationFrame(paint);
-  }
-  const observer=new IntersectionObserver(entries=>{
-    for(const e of entries) {
-      if(e.isIntersecting) live.add(e.target); else live.delete(e.target);
-    }
-    queue();
-  },{rootMargin:"120px 0px"});
-  function start(){
-    document.documentElement.classList.toggle("case-motion-ready",!reduce.matches);
-    for(const item of [card,route,skills]) {
-      if(reduce.matches){observer.unobserve(item);live.delete(item);}
-      else observer.observe(item);
-    }
-    if(reduce.matches && raf){cancelAnimationFrame(raf);raf=0;}
-    queue();
-  }
-  addEventListener("scroll",queue,{passive:true});
-  addEventListener("resize",queue,{passive:true});
-  document.addEventListener("visibilitychange",queue);
-  document.querySelector("#projects .filter-container")?.addEventListener("click",queue);
-  reduce.addEventListener?.("change",start);
-  start();
+    addEventListener("scroll",queue,{passive:true});
+    addEventListener("resize",queue,{passive:true});
+    document.addEventListener("visibilitychange",queue);
+    document.querySelector("#projects .filter-container")?.addEventListener("click",queue);
+    reduce.addEventListener?.("change",sync);
+    sync();
 })();
 
     </script>
