@@ -691,6 +691,123 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
   :is(#about,#journey,#experience,#projects,#mindset,#skills,#credentials,#contact)::after { transform:none; }
   #contact .btn:hover { transform:none; }
 }
+
+/* Evidence-led presentation. This pass is scoped below the approved hero. */
+#projects {
+  --work-edge:#3d5970;
+  background:linear-gradient(180deg,#101b28 0,#101722 48%,#0b1017 100%);
+}
+#projects .section-title {
+  max-width:22ch; margin-bottom:1.05rem; font-size:clamp(2.15rem,5.7vw,4.75rem);
+  letter-spacing:-.065em; text-wrap:balance;
+}
+#projects .section-subtitle { margin-top:0; margin-bottom:1.65rem; }
+#projects .filter-container {
+  width:fit-content; max-width:100%; padding:.2rem; margin-bottom:1.7rem;
+  border:1px solid #536d87; border-radius:.64rem; background:#101a29;
+}
+#projects .filter-btn { padding:.37rem .82rem; }
+#projects .filter-btn.active { border-color:#7da8cf72; background:#264464; color:#edf8ff; }
+#projects .projects-grid { gap:1.3rem; }
+#projects .project-card {
+  --visual-accent:#a7aef6;
+  --visual-tint:#49579a;
+  border-color:var(--work-edge);
+  background:linear-gradient(150deg,#182539,#121923 69%);
+  box-shadow:0 18px 42px #02091369, inset 0 1px 0 #e9f5ff13;
+}
+#projects .project-card:first-child {
+  --visual-accent:#a6e2f0;
+  --visual-tint:#2a6881;
+  border-color:#658da8;
+  background:radial-gradient(ellipse at var(--spot-x,75%) var(--spot-y,30%),#2b5c7f64,transparent 64%),
+     linear-gradient(145deg,#1a2e42,#121b27 72%);
+}
+#projects .project-card:nth-of-type(3) { --visual-accent:#e8c484; --visual-tint:#795835; }
+.project-drawer { --visual-accent:#a7d8f4; --visual-tint:#395f86; }
+#projects .project-card:not(:first-child) .project-content { padding:clamp(1rem,2.8vw,1.65rem); }
+#projects .project-card:not(:first-child) h3 { min-height:2.36em; }
+#projects .tech-stack { padding-top:.84rem; border-top:1px solid #86a3bf31; }
+#projects .tech-stack span { background:#101923; border-color:#657f984a; }
+#projects .project-open { border-color:#87adc075; top:.8rem; right:.8rem; }
+.project-art.evidence-art, .project-drawer .evidence-art {
+  background:
+    radial-gradient(ellipse at 52% 57%,color-mix(in srgb,var(--visual-tint,#305472) 38%,transparent),transparent 78%),
+    linear-gradient(#9bd2fa0a 1px,transparent 1px),
+    linear-gradient(90deg,#9bd2fa08 1px,transparent 1px),
+    #0b1523;
+  background-size:auto, 24px 24px, 24px 24px, auto;
+  border:1px solid #769cbc63; border-radius:.73rem; box-shadow:inset 0 1px 0 #d7edff19; overflow:hidden;
+}
+#projects .project-art.evidence-engine, .project-drawer .evidence-engine { aspect-ratio:440/256; min-height:0; }
+.project-art.evidence-firm, .project-art.evidence-retail { aspect-ratio:440/230; min-height:0; }
+.evidence-art .ev-kicker,.evidence-art .ev-caption { font-family:var(--mono); font-weight:500; }
+.evidence-art .ev-kicker { fill:var(--visual-accent,#a7d8f4); font-size:11.5px; letter-spacing:1.05px; }
+.evidence-art .ev-caption { fill:#a7bed5; font-size:9px; letter-spacing:.35px; }
+.evidence-art .ev-rule { stroke:#7399b972; stroke-width:1; }
+.evidence-art .ev-label { font-family:var(--sans); font-weight:600; fill:#e4eef9; font-size:12.5px; }
+.evidence-art .ev-number { font-family:var(--sans); font-size:26px; font-weight:650; fill:var(--visual-accent,#a7d8f4); font-variant-numeric:tabular-nums; }
+.evidence-art .ev-percent { font-size:23px; }
+.evidence-art .ev-box,.evidence-art .ev-readout { stroke:#6388aa8c; fill:#172941; stroke-width:1; }
+.evidence-art .ev-box-accent { fill:#233a54; stroke:var(--visual-accent,#a7d8f4); }
+.evidence-art .ev-readout { fill:#101e31; }
+.evidence-art .ev-wire { stroke:#b1d6ed; fill:none; stroke-width:1; }
+.evidence-art .art-flow-line { stroke:var(--visual-accent,#a7d8f4); }
+.evidence-art .art-point { fill:var(--visual-accent,#a7d8f4); }
+.evidence-art .ev-track { fill:#3c4350; }
+.evidence-art .ev-value-bar { fill:var(--visual-accent,#e8c484); }
+@media(prefers-reduced-motion:no-preference){
+  .chapter-motion .ev-value-bar {
+    transform-box:fill-box; transform-origin:left center;
+    transform:scaleX(clamp(.1,var(--scene-progress,1),1));
+  }
+  #projects .evidence-firm .art-flow-line { stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--scene-progress,1)); }
+}
+@media(min-width:980px) and (prefers-reduced-motion:no-preference) {
+  #projects .project-card:first-child .project-content { min-height:clamp(29rem,67svh,42rem); }
+}
+@media(max-width:620px) {
+  #projects .project-card:not(:first-child) h3 { min-height:0; }
+  #projects .filter-btn { padding:.35rem .51rem; font-size:.76rem; }
+  #projects .project-open { top:.55rem; right:.55rem; }
+}
+
+/* A quieter hierarchy for the material surrounding the evidence. */
+#about .about-stats { border-block:1px solid #52748f7c; padding-block:.36rem; gap:0; }
+#about .stat-card { padding:.95rem .82rem; min-height:5.35rem; background:none; border:0; border-radius:0; }
+#about .stat-card:nth-child(odd) { border-right:1px solid #52748f58; }
+#about .stat-card:nth-child(-n+2) { border-bottom:1px solid #52748f58; }
+#about .stat-card[data-selected] { background:#223b54; box-shadow:none; }
+#about .stat-number { color:#d4eafa; }
+#experience .experience-card {
+  padding:clamp(1.05rem,3.5vw,2.65rem);
+  border:0; border-top:1px solid #799dbd8c; border-bottom:1px solid #799dbd6e; border-radius:0;
+  background:linear-gradient(100deg,#1b2a3b6e,transparent 82%);
+  box-shadow:none;
+}
+#experience .exp-header { padding-bottom:.88rem; border-bottom:1px solid #7297ba46; }
+#experience .exp-bullets li { background:linear-gradient(90deg,#7399c311,transparent 87%); }
+#skills .showcase-panel { --visual-accent:#a7d8f4; background:#101a29; border-color:#5e7f9f6e; }
+#skills .evidence-skills { aspect-ratio:500/252; background:radial-gradient(ellipse at center,#26415f,transparent 64%),#0c1727; border:1px solid #6387a762; }
+#skills .evidence-skills .showcase-outline { fill:#162a43; stroke:#668aa675; }
+#skills .showcase-visual[data-lane] .skill-evidence-lane { opacity:.48; }
+#skills .showcase-visual[data-lane="0"] [data-evidence-lane="0"],
+#skills .showcase-visual[data-lane="1"] [data-evidence-lane="1"],
+#skills .showcase-visual[data-lane="2"] [data-evidence-lane="2"],
+#skills .showcase-visual[data-lane="3"] [data-evidence-lane="3"] { opacity:1; }
+#skills .showcase-visual[data-lane] .skill-evidence-lane .showcase-outline { fill:#162a43; stroke:#668aa675; }
+#skills .showcase-visual[data-lane="0"] [data-evidence-lane="0"] .showcase-outline,
+#skills .showcase-visual[data-lane="1"] [data-evidence-lane="1"] .showcase-outline,
+#skills .showcase-visual[data-lane="2"] [data-evidence-lane="2"] .showcase-outline,
+#skills .showcase-visual[data-lane="3"] [data-evidence-lane="3"] .showcase-outline { fill:#233e5b; stroke:#aeddf4; }
+#skills .ev-hub { fill:#254568; stroke:#a0c7e2; stroke-width:1; }
+#skills .showcase-stat-stack .showcase-stat strong { color:#d2e8f8; }
+#credentials .knowledge-panel { border-top:1px solid #6a8fb185; padding-top:1.55rem; }
+
+@media(max-width:460px) {
+  #projects .filter-container { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:.18rem; }
+  #projects .filter-btn { width:100%; min-height:2.45rem; }
+}
     </style>
 </head>
 <body>
@@ -889,21 +1006,31 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                 <!-- Project 1 -->
                 <div class="project-card" data-category="engineering analytics modeling">
                     <div class="project-content">
-                        <svg class="project-art project-art-flow" viewBox="0 0 360 112" aria-hidden="true">
-                            <g class="case-depth-planes" aria-hidden="true">
-                                <rect class="case-plane case-plane-rear" x="39" y="4" width="278" height="91" rx="10"/>
-                                <rect class="case-plane case-plane-mid" x="25" y="8" width="310" height="92" rx="10"/>
-                                <rect class="case-plane case-plane-front" x="12" y="13" width="336" height="92" rx="10"/>
-                                <path class="case-crosshair" d="M25 28v-5h5m300 0h5v5M25 91v5h5m300 0h5v-5"/>
-                            </g>
-                            <path class="art-guide" d="M20 88H340M20 56H340M20 24H340"/>
-                            <path class="art-flow-line" d="M28 72C67 72 61 39 105 39S147 78 183 62s39-36 70-29 38 19 79-10"/>
-                            <circle class="art-point" cx="28" cy="72" r="4"/>
-                            <circle class="art-point" cx="105" cy="39" r="4"/>
-                            <circle class="art-point" cx="183" cy="62" r="4"/>
-                            <circle class="art-point" cx="253" cy="33" r="4"/>
-                            <circle class="art-point" cx="332" cy="23" r="4"/>
-                        </svg>
+                        <svg class="project-art project-art-flow evidence-art evidence-engine" viewBox="0 0 440 256" role="img" aria-label="EngineWise Connect: Azure SQL, reusable SQL views and Power BI. 50K plus users and 33M plus audit records.">
+  <g class="case-depth-planes" aria-hidden="true">
+    <rect class="case-plane case-plane-rear" x="18" y="12" width="404" height="231" rx="14"/>
+    <rect class="case-plane case-plane-mid" x="26" y="20" width="388" height="215" rx="12"/>
+  </g>
+  <text x="39" y="51" class="ev-kicker">ENGINEWISE CONNECT</text>
+  <path class="ev-rule" d="M39 64H401"/>
+  <g class="evidence-nodes">
+    <rect x="39" y="82" width="102" height="52" rx="7" class="ev-box"/>
+    <rect x="169" y="82" width="102" height="52" rx="7" class="ev-box"/>
+    <rect x="299" y="82" width="102" height="52" rx="7" class="ev-box ev-box-accent"/>
+    <path class="art-flow-line" d="M141 108h28m102 0h28"/>
+    <path class="ev-wire" d="m162 103 5 5-5 5m130-10 5 5-5 5"/>
+    <circle class="art-point" cx="50" cy="94" r="2.2"/><circle class="art-point" cx="180" cy="94" r="2.2"/><circle class="art-point" cx="310" cy="94" r="2.2"/>
+    <text x="90" y="113" text-anchor="middle" class="ev-label">Azure SQL</text>
+    <text x="220" y="113" text-anchor="middle" class="ev-label">SQL views</text>
+    <text x="350" y="113" text-anchor="middle" class="ev-label">Power BI</text>
+  </g>
+  <rect x="39" y="156" width="174" height="65" rx="8" class="ev-readout"/>
+  <rect x="227" y="156" width="174" height="65" rx="8" class="ev-readout"/>
+  <text x="54" y="186" class="ev-number">50K+</text>
+  <text x="54" y="205" class="ev-caption">USERS</text>
+  <text x="242" y="186" class="ev-number">33M+</text>
+  <text x="242" y="205" class="ev-caption">AUDIT RECORDS</text>
+</svg>
                         <span class="mono-label">Executive analytics · Current</span>
                         <h3>EngineWise Connect</h3>
                         <p class="project-desc">Building executive Power BI analytics for a centralized engine records, utilization, access-control, and audit platform hosted on Azure SQL.</p>
@@ -923,19 +1050,20 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                 <!-- Project 2 -->
                 <div class="project-card" data-category="analytics modeling">
                     <div class="project-content">
-                        <svg class="project-art project-art-model" viewBox="0 0 360 112" aria-hidden="true">
-                            <path class="art-model-line" d="M180 56 91 27M180 56 269 27M180 56 91 85M180 56 269 85"/>
-                            <rect class="art-table" x="145" y="38" width="70" height="36" rx="7"/>
-                            <rect class="art-table-subtle" x="47" y="12" width="88" height="30" rx="6"/>
-                            <rect class="art-table-subtle" x="225" y="12" width="88" height="30" rx="6"/>
-                            <rect class="art-table-subtle" x="47" y="70" width="88" height="30" rx="6"/>
-                            <rect class="art-table-subtle" x="225" y="70" width="88" height="30" rx="6"/>
-                            <circle class="art-point" cx="61" cy="27" r="3"/>
-                            <circle class="art-point" cx="239" cy="27" r="3"/>
-                            <circle class="art-point" cx="61" cy="85" r="3"/>
-                            <circle class="art-point" cx="239" cy="85" r="3"/>
-                            <path class="art-table-mark" d="M157 50h46M157 59h31"/>
-                        </svg>
+                        <svg class="project-art project-art-model evidence-art evidence-firm" viewBox="0 0 440 230" role="img" aria-label="FIRM Fleet Insights Dashboard: shop-visit history and fleet reliability with drill-down by engine serial number and Case ID.">
+  <text x="30" y="42" class="ev-kicker">RELIABILITY INTELLIGENCE</text>
+  <path class="ev-rule" d="M30 56H410"/>
+  <rect x="30" y="78" width="147" height="52" rx="7" class="ev-box ev-box-accent"/>
+  <rect x="30" y="151" width="147" height="52" rx="7" class="ev-box"/>
+  <rect x="268" y="78" width="142" height="52" rx="7" class="ev-box"/>
+  <rect x="268" y="151" width="142" height="52" rx="7" class="ev-box"/>
+  <path class="art-flow-line" d="M177 104h34q12 0 12 12v12q0 12 12 12h12m-70 37h34q12 0 12-12v-13q0-12 12-12h12m-1 0h10q12 0 12-12v-24m-22 36h10q12 0 12 12v25"/>
+  <circle class="art-point" cx="223" cy="140" r="4"/>
+  <text x="45" y="103" class="ev-label">ESN</text><text x="45" y="118" class="ev-caption">ENGINE SERIAL NUMBER</text>
+  <text x="45" y="176" class="ev-label">Case ID</text><text x="45" y="191" class="ev-caption">CASE-LEVEL DETAIL</text>
+  <text x="282" y="108" class="ev-label">Shop-visit history</text>
+  <text x="282" y="181" class="ev-label">Fleet reliability</text>
+</svg>
                         <span class="mono-label">Reliability intelligence</span>
                         <h3>FIRM Fleet Insights Dashboard</h3>
                         <p class="project-desc">Enterprise Power BI dashboard consolidating fleet reliability, shop-visit history, engine serial numbers, and case-level information for engineering and business stakeholders.</p>
@@ -955,18 +1083,19 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                 <!-- Project 3 -->
                 <div class="project-card" data-category="analytics modeling">
                     <div class="project-content">
-                        <svg class="project-art project-art-dashboard" viewBox="0 0 360 112" aria-hidden="true">
-                            <rect class="art-panel" x="30" y="12" width="300" height="88" rx="8"/>
-                            <path class="art-panel-line" d="M30 33h300"/>
-                            <circle class="art-point" cx="46" cy="23" r="3"/>
-                            <circle class="art-point-muted" cx="57" cy="23" r="3"/>
-                            <rect class="art-chart-bar" x="52" y="60" width="18" height="24" rx="3"/>
-                            <rect class="art-chart-bar" x="78" y="49" width="18" height="35" rx="3"/>
-                            <rect class="art-chart-bar" x="104" y="41" width="18" height="43" rx="3"/>
-                            <path class="art-flow-line" d="M166 77 189 62l21 8 29-24 22 10 31-19"/>
-                            <path class="art-panel-line" d="M166 84h136"/>
-                            <circle class="art-point" cx="239" cy="46" r="4"/>
-                        </svg>
+                        <svg class="project-art project-art-dashboard evidence-art evidence-retail" viewBox="0 0 440 230" role="img" aria-label="Retail Customer Behavior and Sales: about 4,000 customers, 104,000 rupees clothing revenue, and 73 percent non-subscribers.">
+  <text x="30" y="42" class="ev-kicker">RETAIL CUSTOMER BEHAVIOR &amp; SALES</text>
+  <path class="ev-rule" d="M30 56H410"/>
+  <rect x="30" y="74" width="185" height="58" rx="7" class="ev-readout"/>
+  <rect x="225" y="74" width="185" height="58" rx="7" class="ev-readout"/>
+  <text x="45" y="103" class="ev-number">~4K</text><text x="45" y="119" class="ev-caption">CUSTOMERS</text>
+  <text x="240" y="103" class="ev-number">₹104K</text><text x="240" y="119" class="ev-caption">CLOTHING REVENUE</text>
+  <text x="30" y="166" class="ev-label">Non-subscribers</text>
+  <text x="410" y="167" text-anchor="end" class="ev-number ev-percent">73%</text>
+  <rect x="30" y="180" width="380" height="11" rx="5.5" class="ev-track"/>
+  <rect x="30" y="180" width="277.4" height="11" rx="5.5" class="ev-value-bar"/>
+  <text x="30" y="210" class="ev-caption">0%</text><text x="410" y="210" text-anchor="end" class="ev-caption">100%</text>
+</svg>
                         <span class="mono-label">Independent project</span>
                         <h3>Retail Customer Behavior &amp; Sales</h3>
                         <p class="project-desc">Analyzed ~4K customers with Python and SQL Server, then translated the findings into a Power BI dashboard for category, demographic, and subscription decisions.</p>
@@ -1053,28 +1182,35 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                         <span>From question to insight</span>
                         <span class="showcase-status">End-to-end</span>
                     </div>
-                    <svg class="showcase-visual" viewBox="0 0 520 210" aria-label="Illustration of an analytics workflow from source data to decisions">
-                        <g>
-                            <path class="showcase-gridline" d="M35 40H485M35 90H485M35 140H485M35 190H485" />
-                            <path class="showcase-gridline" d="M80 20V190M160 20V190M240 20V190M320 20V190M400 20V190" />
-                            <rect class="showcase-outline" x="55" y="46" width="110" height="58" rx="12"/>
-                            <rect class="showcase-outline" x="206" y="32" width="120" height="72" rx="12"/>
-                            <rect class="showcase-outline" x="350" y="54" width="112" height="58" rx="12"/>
-                            <path class="showcase-curve" d="M165 75C190 75 190 75 206 75M280 104V152C280 168 290 178 306 178H342"/>
-                            <path class="showcase-curve" d="M350 88C326 88 322 112 288 112"/>
-                            <rect class="showcase-bar" x="80" y="126" width="18" height="46" rx="8"/>
-                            <rect class="showcase-bar alt" x="106" y="116" width="18" height="56" rx="8"/>
-                            <rect class="showcase-bar" x="132" y="104" width="18" height="68" rx="8"/>
-                            <rect class="showcase-bar alt" x="236" y="122" width="18" height="50" rx="8"/>
-                            <rect class="showcase-bar" x="264" y="112" width="18" height="60" rx="8"/>
-                            <rect class="showcase-bar alt" x="292" y="98" width="18" height="74" rx="8"/>
-                            <circle class="showcase-point" cx="165" cy="75" r="5"/>
-                            <circle class="showcase-point" cx="280" cy="104" r="5"/>
-                            <circle class="showcase-point" cx="344" cy="178" r="5"/>
-                            <circle class="showcase-point" cx="352" cy="88" r="5"/>
-                            <path class="showcase-curve" d="M58 168H450"/>
-                        </g>
-                    </svg>
+                    <svg class="showcase-visual evidence-art evidence-skills" viewBox="0 0 500 252" role="img" aria-label="Four connected skill areas: data and modeling, analytics and BI, automation and delivery, and business, design and leadership.">
+  <path class="showcase-curve" d="M250 68v116M195 71h25q30 0 30 30v50q0 30 30 30h25M195 181h25q30 0 30-30v-50q0-30 30-30h25"/>
+  <g class="skill-evidence-lane" data-evidence-lane="0">
+    <rect x="23" y="34" width="171" height="73" rx="9" class="showcase-outline"/>
+    <rect x="37" y="49" width="12" height="3" rx="1.5" class="showcase-bar"/>
+    <text x="37" y="76" class="ev-label">Data &amp; modeling</text>
+    <text x="37" y="93" class="ev-caption">SQL SERVER · STAR SCHEMA</text>
+  </g>
+  <g class="skill-evidence-lane" data-evidence-lane="1">
+    <rect x="306" y="34" width="171" height="73" rx="9" class="showcase-outline"/>
+    <rect x="320" y="49" width="12" height="3" rx="1.5" class="showcase-bar alt"/>
+    <text x="320" y="76" class="ev-label">Analytics &amp; BI</text>
+    <text x="320" y="93" class="ev-caption">POWER BI · DAX</text>
+  </g>
+  <g class="skill-evidence-lane" data-evidence-lane="2">
+    <rect x="23" y="144" width="171" height="73" rx="9" class="showcase-outline"/>
+    <rect x="37" y="159" width="12" height="3" rx="1.5" class="showcase-bar"/>
+    <text x="37" y="186" class="ev-label">Automation &amp; delivery</text>
+    <text x="37" y="203" class="ev-caption">PYTHON · POWER AUTOMATE</text>
+  </g>
+  <g class="skill-evidence-lane" data-evidence-lane="3">
+    <rect x="306" y="144" width="171" height="73" rx="9" class="showcase-outline"/>
+    <rect x="320" y="159" width="12" height="3" rx="1.5" class="showcase-bar alt"/>
+    <text x="320" y="183" class="ev-label">Business, design</text>
+    <text x="320" y="200" class="ev-label">&amp; leadership</text>
+  </g>
+  <circle cx="250" cy="126" r="12" class="ev-hub"/>
+  <circle cx="250" cy="126" r="3.5" class="showcase-point"/>
+</svg>
                 </div>
                 <div class="showcase-stat-stack">
                     <div class="showcase-stat">
