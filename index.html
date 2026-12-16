@@ -433,6 +433,53 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
   #hero .hero-detail { border-left: none; padding-left: 0; }
   #hero .hero-title { font-size: clamp(2.35rem, 9vw, 3.9rem); }
 }
+
+/* Keep facial features clear while near-side badges and rails pass over the torso. */
+#hero .portrait-frame {
+  mask-image: linear-gradient(to bottom,#000 0 64%,#000c 73%,#0004 88%,transparent 99%);
+}
+@media (max-width: 760px) {
+  #hero .portrait-frame {
+    mask-image: linear-gradient(to bottom,#000 0 66%,#000c 76%,#0004 90%,transparent 99%);
+  }
+}
+
+/* Scroll choreography is progressive enhancement. Nothing waits to be readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .career-route .route-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--scene-progress, 0));
+  }
+  .motion-ready .career-route .route-node {
+    opacity: clamp(.36, calc(var(--scene-progress, 0) * 1.4), 1);
+  }
+  .motion-ready .project-art {
+    transform: perspective(1000px)
+      translateY(var(--scene-lift, 0px))
+      rotateX(calc(var(--tilt-x, 0deg) + var(--scene-pitch, 0deg)))
+      rotateY(calc(var(--tilt-y, 0deg) + var(--scene-yaw, 0deg)));
+    transition: border-color 170ms ease;
+  }
+  .motion-ready .project-art .art-flow-line, .motion-ready .showcase-visual .showcase-curve {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--scene-progress, 0));
+  }
+  .motion-ready .showcase-visual .showcase-bar {
+    transform-box: fill-box; transform-origin: 50% 100%;
+    transform: scaleY(clamp(.14, var(--scene-progress, 0), 1));
+  }
+  .scene-reveal {
+    animation: scene-arrive 680ms cubic-bezier(.22,.65,.27,1) both;
+    animation-delay: var(--scene-delay,0ms);
+  }
+  @keyframes scene-arrive {
+    from { transform: perspective(1100px) translate3d(0, 17px, -10px) rotateX(3.5deg); opacity: .76; }
+    to { transform: none; opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-reveal { animation: none !important; }
+}
     </style>
 </head>
 <body>
@@ -1004,6 +1051,7 @@ if (navContainer && menuToggle) {
     let aimX = 0, aimY = 0, x = 0, y = 0;
     const tau = Math.PI * 2;
     const start = [3.04, 4.27, 5.43, .29, 1.56];
+    let badgeSizes = []; // Untransformed badge size, refreshed only when the scene resizes.
     const stableStars = Array.from({length: 32}, (_, i) => [
         ((i * 47 + 13) % 101) / 101, ((i * 79 + 28) % 103) / 103, .45 + (i % 4) * .2
     ]);
@@ -1023,13 +1071,21 @@ if (navContainer && menuToggle) {
         };
     }
 
+
+    function coversFace(cx, cy, halfWidth = 1, halfHeight = 1) {
+        const left = width*.265, right = width*.735;
+        const top = height*.035, bottom = height*.683;
+        return cx+halfWidth >= left && cx-halfWidth <= right &&
+               cy+halfHeight >= top && cy-halfHeight <= bottom;
+    }
+
     function rail(spec, alpha, ticks) {
         const segments = 100;
         const points = Array.from({length: segments + 1}, (_, i) => project(i / segments * tau, ...spec));
         const edge = spec[0] * .15;
         for (let i = 0; i < segments; i++) {
             const a = points[i], b = points[i + 1];
-            const forward = (a.z + b.z) / 2 > edge;
+            const forward = (a.z + b.z) / 2 > edge && !coversFace((a.x+b.x)/2,(a.y+b.y)/2,4,4);
             const g = layers[forward ? 1 : 0];
             g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y);
             g.lineWidth = forward ? 1.3 : .8;
@@ -1060,12 +1116,16 @@ if (navContainer && menuToggle) {
             const dot = project(start[i]+phase, ...main);
             const depth = dot.z / dim;
             const chip = chips[i];
-            chip.style.setProperty("--orbit-x", Math.max(width*.11, Math.min(width*.89, dot.x)).toFixed(1)+"px");
+
+            const cx = Math.max(width*.11, Math.min(width*.89, dot.x));
+            const bounds = badgeSizes[i] || [48,17];
+            const behind = depth < 0 || coversFace(cx,dot.y,bounds[0],bounds[1]);
+            chip.style.setProperty("--orbit-x", cx.toFixed(1)+"px");
             chip.style.setProperty("--orbit-y", dot.y.toFixed(1)+"px");
             chip.style.setProperty("--orbit-scale", (.948+depth*.23).toFixed(3));
             chip.style.setProperty("--orbit-alpha", Math.max(.77,Math.min(1,.95+depth*.28)).toFixed(2));
-            chip.style.setProperty("--orbit-layer", depth>=0?"6":"5");
-            chip.classList.toggle("behind", depth<0);
+            chip.style.setProperty("--orbit-layer", behind?"2":"6");
+            chip.classList.toggle("behind", behind);
         }
         scene.style.setProperty("--look-x", (x*8).toFixed(1)+"px");
         scene.style.setProperty("--look-y", (y*7).toFixed(1)+"px");
@@ -1091,6 +1151,7 @@ if (navContainer && menuToggle) {
     function resizeScene() {
         const rect=scene.getBoundingClientRect(); width=rect.width; height=rect.height;
         dpr=Math.min(devicePixelRatio||1,width<540?1.5:2);
+        badgeSizes=chips.map(chip=>[chip.offsetWidth*.57+5,chip.offsetHeight*.57+5]);
         canvases.forEach((canvas,i)=>{
             canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
             layers[i].setTransform(dpr,0,0,dpr,0,0);
@@ -1127,6 +1188,95 @@ if (navContainer && menuToggle) {
         card.addEventListener("pointerleave",reset,{passive:true});
         motion.addEventListener?.("change",reset);
     });
+})();
+
+
+/* Track just the visible storytelling scenes. Keep nav, text and scroll native. */
+(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!("IntersectionObserver" in window)) return;
+    const sections = [...document.querySelectorAll("#journey, #projects, #skills")];
+    const targets = {
+      journey: ".career-card",
+      projects: ".project-card",
+      skills: ".showcase-panel, .showcase-stat, .skill-category"
+    };
+    const active = new Set();
+    let frame = 0;
+    const cap = n => Math.min(1, Math.max(0,n));
+    document.querySelectorAll(".project-art .art-flow-line, .showcase-visual .showcase-curve").forEach(p=>p.setAttribute("pathLength","1"));
+
+    function paintScenes() {
+        frame = 0;
+        if (preference.matches || document.hidden) return;
+        const vh = window.innerHeight;
+        for (const section of active) {
+            if (section.id === "journey") {
+                const route = section.querySelector(".career-route");
+                const top = route.getBoundingClientRect().top;
+                const p = cap((vh*.91 - top)/(vh*.53));
+                route.style.setProperty("--scene-progress",p.toFixed(3));
+            } else if (section.id === "projects") {
+                section.querySelectorAll(".project-card:not([hidden]) .project-art").forEach((art,i)=>{
+                    const box = art.parentElement.getBoundingClientRect();
+                    const p = cap((vh*.9-box.top)/(vh*.57));
+                    art.style.setProperty("--scene-progress",p.toFixed(3));
+                    art.style.setProperty("--scene-lift",((1-p)*11).toFixed(1)+"px");
+                    art.style.setProperty("--scene-pitch",((1-p)*10).toFixed(2)+"deg");
+                    art.style.setProperty("--scene-yaw",((1-p)*(i%2?-7:7)).toFixed(2)+"deg");
+                });
+            } else {
+                const art = section.querySelector(".showcase-visual");
+                const p = cap((vh*.89-art.getBoundingClientRect().top)/(vh*.52));
+                art.style.setProperty("--scene-progress",p.toFixed(3));
+            }
+        }
+    }
+    function queuePaint() {
+        if (!frame && active.size && !preference.matches && !document.hidden) {
+            frame=requestAnimationFrame(paintScenes);
+        }
+    }
+    const scenes = new IntersectionObserver(entries=>{
+        for (const e of entries) {
+            if(e.isIntersecting) active.add(e.target);
+            else active.delete(e.target);
+        }
+        queuePaint();
+    },{rootMargin:"120px 0px"});
+    const arrivals = new IntersectionObserver(entries=>{
+      if(preference.matches) return;
+      for(const e of entries){
+        if(!e.isIntersecting || e.target.hidden) continue;
+        e.target.classList.add("scene-reveal");
+        arrivals.unobserve(e.target);
+      }
+    },{threshold:.14});
+
+    function start(){
+        document.documentElement.classList.toggle("motion-ready", !preference.matches);
+        for(const s of sections) {
+            scenes.unobserve(s);
+            if(preference.matches) active.delete(s);
+            else scenes.observe(s);
+            s.querySelectorAll(targets[s.id]).forEach((item,i)=>{
+                arrivals.unobserve(item);
+                if(preference.matches) item.classList.remove("scene-reveal");
+                else if(!item.classList.contains("scene-reveal")){
+                    item.style.setProperty("--scene-delay",(i%4)*65+"ms");
+                    arrivals.observe(item);
+                }
+            });
+        }
+        if(preference.matches && frame){cancelAnimationFrame(frame);frame=0;}
+        queuePaint();
+    }
+    document.querySelector(".filter-container")?.addEventListener("click",queuePaint);
+    window.addEventListener("scroll",queuePaint,{passive:true});
+    window.addEventListener("resize",queuePaint,{passive:true});
+    document.addEventListener("visibilitychange",queuePaint);
+    preference.addEventListener?.("change",start);
+    start();
 })();
 
     </script>
