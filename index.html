@@ -228,6 +228,164 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Flight-deck visual system: one spatial scene, quieter reading surfaces. */
+:root {
+  --background: #0b1017;
+  --surface: #101822;
+  --elevated: #141f2d;
+  --ink: #edf1f7;
+  --muted: #b4c1cf;
+  --quiet: #a0aec0;
+  --line: #29394d;
+  --line-strong: #425b76;
+  --blue: #a7d8f4;
+  --blue-dark: #213a53;
+  --radius: 1rem;
+}
+#navbar { background: #0b1017f4; }
+.nav-logo { display: inline-flex; align-items: center; gap: .65rem; }
+.nav-logo::before { content: ""; width: .9rem; height: .9rem; border: 1px solid var(--blue); transform: rotate(45deg); box-shadow: inset 0 0 0 3px var(--background), inset 0 0 0 4px var(--blue); }
+.nav-link:hover { text-decoration-color: var(--blue); }
+#hero { position: relative; isolation: isolate; padding-block: clamp(2.4rem, 5.9vw, 6.1rem); overflow: clip; }
+#hero::before {
+  position: absolute; z-index: -1; inset: 0; content: ""; background:
+    radial-gradient(ellipse at 73% 38%, #172d4975, transparent 51%),
+    linear-gradient(180deg, #101826 0, transparent 70%);
+  pointer-events: none;
+}
+.hero-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.1rem, 3.1vw, 3.25rem); }
+.hero-title { max-width: 18ch; font-size: clamp(2.55rem, 5.03vw, 5.05rem); letter-spacing: -.066em; }
+.hero-title > span { display: block; color: var(--blue); }
+.hero-summary { max-width: 55ch; }
+.hero-credentials { border-color: #3d536d; }
+.hero-status { color: #b6d2e8; }
+.hero-visual {
+  position: relative; isolation: isolate; width: 100%; min-width: 0; aspect-ratio: 1.065;
+  border: 1px solid #5c85ac4f; border-radius: 1.15rem;
+  background: radial-gradient(ellipse at 54% 48%, #294c726b, transparent 66%),
+              radial-gradient(ellipse at 50% 110%, #1b3556bb, transparent 67%), #0d1623;
+  box-shadow: inset 0 1px 0 #c5e2ff17, inset 0 -1px 0 #0a101a, 0 26px 75px #02050a8c;
+}
+.hero-visual::before {
+  content: ""; position: absolute; inset: 15px; z-index: 0; pointer-events: none;
+  border: 1px solid #8ab7df26; border-radius: .6rem;
+  background: repeating-linear-gradient(0deg, #80a7d508 0 1px, transparent 1px 30px),
+              repeating-linear-gradient(90deg, #80a7d507 0 1px, transparent 1px 30px);
+}
+.hero-visual::after {
+  content: ""; position: absolute; z-index: 7; inset: 14px; pointer-events: none;
+  border-radius: .6rem; background:
+    linear-gradient(var(--blue),var(--blue)) left top / 16px 1px,
+    linear-gradient(var(--blue),var(--blue)) left top / 1px 16px,
+    linear-gradient(var(--blue),var(--blue)) right bottom / 16px 1px,
+    linear-gradient(var(--blue),var(--blue)) right bottom / 1px 16px;
+  background-repeat: no-repeat; opacity: .72;
+}
+.hero-data-canvas, .orbit-front {
+  position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none;
+}
+.hero-data-canvas { display: block !important; z-index: 1; }
+.orbit-front { z-index: 4; }
+.hero-visual .portrait-frame {
+  position: absolute; z-index: 3; inset: 16% 13% 6% 13%; border: 0; border-radius: 0; background: none; overflow: visible; aspect-ratio: auto;
+  perspective: 950px; pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0 79%, transparent 100%);
+}
+.hero-visual .portrait-image {
+  width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 2px 16px #83c2fa44) drop-shadow(0 8px 20px #050b14be);
+  transform: translate3d(var(--look-x,0px),var(--look-y,0px),0) rotateX(var(--look-rx,0deg)) rotateY(var(--look-ry,0deg)) scale(1.055);
+  transition: transform 135ms linear;
+}
+.hero-visual .tool-orbit { position: absolute; display: contents; }
+.hero-visual .orbit-tool {
+  position: absolute; left: var(--orbit-x, 50%); top: var(--orbit-y, 50%); z-index: var(--orbit-layer, 6);
+  display: inline-flex; align-items: center; gap: .36rem; white-space: nowrap;
+  padding: .32rem .51rem; border: 1px solid #769bb274; border-radius: .5rem; background: linear-gradient(165deg,#293c52,#0e1929 84%);
+  color: #f3f7fc; font: 500 .64rem/1.25 var(--mono); text-shadow: 0 1px 3px #0009; box-shadow: 0 5px 12px #0008,inset 0 1px 0 #dcf6ff20;
+  transform: translate(-50%,-50%) scale(var(--orbit-scale,1)); opacity: var(--orbit-alpha,1);
+  pointer-events: none;
+}
+.hero-visual .orbit-tool::before { display: none; }
+.orbit-tool svg { width: 1.1rem; height: 1.1rem; flex: none; overflow: visible; }
+.orbit-powerbi { --orbit-x: 15%; --orbit-y: 47%; }
+.orbit-sql { --orbit-x: 39%; --orbit-y: 22%; }
+.orbit-fabric { --orbit-x: 76%; --orbit-y: 25%; }
+.orbit-excel { --orbit-x: 86%; --orbit-y: 55%; }
+.orbit-azure { --orbit-x: 45%; --orbit-y: 78%; }
+.hero-visual .orbit-tool.behind {
+  /* Rails occlude behind the portrait; keep the small tool names legible. */
+  background: linear-gradient(165deg,#28374a,#152132 84%);
+}
+.btn-primary { background: linear-gradient(180deg,#c5e5fa,#91c1e2); border-color: #c2def0; box-shadow: inset 0 1px 0 #fff7,0 6px 18px #0004; }
+
+#projects, #skills { background: linear-gradient(180deg,#101a27a6,transparent 29rem),var(--background); }
+.projects-grid { gap: clamp(.85rem, 2vw, 1.35rem); }
+.project-card {
+  position: relative; isolation: isolate; overflow: clip;
+  --spot-x: 55%; --spot-y: 18%; --tilt-x: 0deg; --tilt-y: 0deg;
+  background: radial-gradient(ellipse at var(--spot-x) var(--spot-y),#33567a42,transparent 62%),linear-gradient(155deg,#192536,#101823 68%);
+  border-color: #6e94b744; box-shadow: 0 16px 48px #0308105c, inset 0 1px 0 #dbeeff17;
+}
+.project-card::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(105deg,#aacfff00 5%,#aacfff2e 38%,#aacfff00 70%) top left / 100% 1px no-repeat; }
+.project-card:first-child { border-color: #739dcb70; background: radial-gradient(ellipse at var(--spot-x) var(--spot-y),#45699460,transparent 58%),linear-gradient(155deg,#1b2a3e,#111a28 70%); }
+.project-art {
+  border-color: #6d91b14f; border-radius: .72rem;
+  background: radial-gradient(ellipse at 45% 45%,#28466a96,transparent 66%),
+     repeating-linear-gradient(0deg,#8fb8de12 0 1px,transparent 1px 19px),
+     repeating-linear-gradient(90deg,#8fb8de10 0 1px,transparent 1px 23px),#101c2d;
+  transform: perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-origin: 50% 57%; transition: transform 170ms ease, border-color 170ms ease;
+}
+.project-card:first-child .project-art { align-self: center; min-height: 11.7rem; }
+.art-flow-line, .showcase-curve { stroke: #abddfa; }
+.art-point { fill: #c3e7fb; }
+.art-guide { stroke: #85a8d052; }
+.knowledge-link, .experience-card, .showcase-panel { background: linear-gradient(145deg,#161f2d,#101822 72%); box-shadow: inset 0 1px 0 #dbeeff13; }
+.career-route { height: clamp(4.8rem, 8vw, 7.5rem); }
+.route-line { stroke: #6b97c2a1; }
+.route-node { fill: #b0dafa; }
+.showcase-visual { border-radius: .6rem; background: radial-gradient(ellipse at 55% 48%,#274366,transparent 68%),#111d2e; }
+
+@media (max-width: 820px) and (min-width: 621px) {
+  .hero-layout { gap: 1.2rem; }
+  .hero-title { font-size: clamp(2.1rem, 5.4vw, 3rem); }
+  .hero-title > span { font-size: .9em; }
+  .hero-visual .orbit-tool { padding: .23rem .31rem; font-size: .55rem; }
+  .orbit-tool svg { width: .84rem; height: .84rem; }
+}
+@media (max-width: 620px) {
+  #hero { padding-block: 2rem 3.1rem; }
+  .hero-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "portrait"; gap: 1.35rem; }
+  .hero-title { font-size: clamp(2.35rem, 9.1vw, 3.65rem); }
+  .hero-title > span { font-size: .9em; white-space: normal; }
+  .hero-visual { width: 100%; max-width: 32rem; aspect-ratio: 1.065; }
+  .hero-visual .orbit-tool { gap: .25rem; padding: .26rem .34rem; font-size: .57rem; }
+  .orbit-tool svg { width: .94rem; height: .94rem; }
+  .hero-visual::before, .hero-visual::after { inset: 10px; }
+  .project-card:first-child .project-art { min-height: 0; }
+}
+@media (max-width: 370px) {
+  .hero-visual .orbit-tool { padding: .21rem .27rem; font-size: .52rem; }
+  .orbit-tool svg { width: .8rem; height: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .portrait-image, .project-art { transition: none; }
+}
+
+@media (max-width: 620px) {
+  .hero-layout { grid-template-areas:"intro" "portrait" "detail"; gap:1.08rem; }
+  .hero-content { display:contents; }
+  .hero-copy { grid-area:intro; }
+  .hero-detail { grid-area:detail; }
+  .hero-title { margin-bottom: .12rem; }
+  .hero-detail .hero-summary { margin-bottom: 1.12rem; }
+  .hero-credentials { margin-top: 1.15rem; }
+}
+@media (min-width: 821px) {
+  .hero-title > span { font-size: .82em; white-space: nowrap; }
+}
     </style>
 </head>
 <body>
@@ -262,12 +420,13 @@ footer { border-top: 1px solid var(--line); padding-block: 1.45rem; }
                 <div class="portrait-frame">
                     <img class="portrait-image" src="portfolioImage.png" alt="Portrait of Purnaditya Suvvari">
                 </div>
+                <canvas class="orbit-front" aria-hidden="true"></canvas>
                 <div class="tool-orbit" aria-hidden="true">
-                    <span class="orbit-tool orbit-powerbi">Power BI</span>
-                    <span class="orbit-tool orbit-sql">SQL</span>
-                    <span class="orbit-tool orbit-fabric">Fabric</span>
-                    <span class="orbit-tool orbit-excel">Excel</span>
-                    <span class="orbit-tool orbit-azure">Azure</span>
+                    <span class="orbit-tool orbit-powerbi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="2" width="7" height="20" rx="1.6" fill="#efb339"/><rect x="8" y="7" width="7" height="15" rx="1.6" fill="#f9c74e"/><rect x="2" y="12" width="7" height="10" rx="1.6" fill="#ffe095"/></svg>Power BI</span>
+                    <span class="orbit-tool orbit-sql"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2" fill="#9f6cb3"/><ellipse cx="12" cy="5" rx="8" ry="3.5" fill="#efd1fc"/><path d="M4 10c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5M4 15c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5" fill="none" stroke="#e4bff5" stroke-width="1.3"/></svg>SQL</span>
+                    <span class="orbit-tool orbit-fabric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-3 5H2z" fill="#8de5af"/><path d="M5 11h13l-3 5H3z" fill="#40bd9c"/><path d="M8 17h8l-3 5H6z" fill="#299c9b"/></svg>Fabric</span>
+                    <span class="orbit-tool orbit-excel"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="18" rx="1.6" fill="#297651"/><path d="M9 6h10v4H9z" fill="#64be8c"/><path d="M8 11h11v3H8zm0 5h11v2H8z" fill="#3e9f70"/><rect x="2" y="7" width="12" height="11" rx="1.5" fill="#107645"/><path d="m5.5 10 5 5m0-5-5 5" stroke="white" stroke-width="1.35" stroke-linecap="round"/></svg>Excel</span>
+                    <span class="orbit-tool orbit-azure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.4 2-7 19h5.4l6-19z" fill="#84d6ff"/><path d="M14.5 2 22 21H9l-1.2-2.7h7.7L11.3 8z" fill="#36a4e8"/><path d="M8.3 17.2H15l-2.1-5.2-1 2.7z" fill="#2676ba"/></svg>Azure</span>
                 </div>
             </div>
             <div class="hero-content">
@@ -782,6 +941,146 @@ if (navContainer && menuToggle) {
         }
     });
 }
+
+
+/* Model the rails and badges in XYZ, and project onto two layers around the portrait. */
+(() => {
+    const scene = document.querySelector(".hero-visual");
+    if (!scene) return;
+    const canvases = [scene.querySelector(".hero-data-canvas"), scene.querySelector(".orbit-front")];
+    const layers = canvases.map(canvas => canvas && canvas.getContext("2d"));
+    if (layers.some(layer => !layer)) return;
+    const chips = [...scene.querySelectorAll(".orbit-tool")];
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    let width = 0, height = 0, dpr = 1, inView = true, frame = 0, lastFrame = 0, phase = 0;
+    let aimX = 0, aimY = 0, x = 0, y = 0;
+    const tau = Math.PI * 2;
+    const start = [3.04, 4.27, 5.43, .29, 1.56];
+    const stableStars = Array.from({length: 32}, (_, i) => [
+        ((i * 47 + 13) % 101) / 101, ((i * 79 + 28) % 103) / 103, .45 + (i % 4) * .2
+    ]);
+
+    function project(angle, rx, depth, tilt, roll, offsetY = 0) {
+        const f = Math.sin(angle);
+        const az = f * depth * Math.cos(tilt);
+        const sy = f * depth * Math.sin(tilt);
+        const ax = Math.cos(angle) * rx;
+        const z = az + ax * x * .19;
+        const scale = 1 + z / Math.max(width, 1) * .34;
+        const cr = Math.cos(roll + x * .11), sr = Math.sin(roll + x * .11);
+        return {
+            x: width * .5 + (ax * cr - sy * sr) * scale + x * width * .018,
+            y: height * (.53 + offsetY) + (ax * sr + sy * cr) * scale + y * height * .025,
+            z
+        };
+    }
+
+    function rail(spec, alpha, ticks) {
+        const segments = 100;
+        const points = Array.from({length: segments + 1}, (_, i) => project(i / segments * tau, ...spec));
+        const edge = spec[0] * .15;
+        for (let i = 0; i < segments; i++) {
+            const a = points[i], b = points[i + 1];
+            const forward = (a.z + b.z) / 2 > edge;
+            const g = layers[forward ? 1 : 0];
+            g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y);
+            g.lineWidth = forward ? 1.3 : .8;
+            g.strokeStyle = "rgba(150,205,244," + (alpha * (forward ? 1 : .57)) + ")";
+            if (!forward && !ticks) g.setLineDash([3, 4]);
+            g.stroke(); g.setLineDash([]);
+            if (ticks && i % 5 === 0) {
+                g.beginPath(); g.arc(a.x, a.y, i % 20 ? 1.15 : 1.9, 0, tau);
+                g.fillStyle = forward ? "#b6e2efd1" : "#749cc69c"; g.fill();
+            }
+        }
+    }
+
+    function draw() {
+        if (!width || !height) return;
+        for (const g of layers) g.clearRect(0,0,width,height);
+        const back = layers[0];
+        for (const [sx,sy,r] of stableStars) {
+            back.fillStyle = r > 1 ? "#afdcf887" : "#779ec54d";
+            back.beginPath();back.arc(width*(.09+sx*.82),height*(.13+sy*.75),r,0,tau);back.fill();
+        }
+        const dim = Math.min(width,height);
+        const main = [width * .385, dim * .415, .57 + y * .09, -.19, .015];
+        rail([width * .37, dim * .37, .48, .51,-.026], .38, false);
+        rail([width * .305, dim * .38, .66, -1.06, -.01], .31, false);
+        rail(main, .89, true);
+        for (let i=0;i<chips.length;i++) {
+            const dot = project(start[i]+phase, ...main);
+            const depth = dot.z / dim;
+            const chip = chips[i];
+            chip.style.setProperty("--orbit-x", Math.max(width*.11, Math.min(width*.89, dot.x)).toFixed(1)+"px");
+            chip.style.setProperty("--orbit-y", dot.y.toFixed(1)+"px");
+            chip.style.setProperty("--orbit-scale", (.948+depth*.23).toFixed(3));
+            chip.style.setProperty("--orbit-alpha", Math.max(.77,Math.min(1,.95+depth*.28)).toFixed(2));
+            chip.style.setProperty("--orbit-layer", depth>=0?"6":"5");
+            chip.classList.toggle("behind", depth<0);
+        }
+        scene.style.setProperty("--look-x", (x*8).toFixed(1)+"px");
+        scene.style.setProperty("--look-y", (y*7).toFixed(1)+"px");
+        scene.style.setProperty("--look-rx", (-y*6).toFixed(1)+"deg");
+        scene.style.setProperty("--look-ry", (x*7).toFixed(1)+"deg");
+    }
+    function play(t) {
+        frame=0;
+        if (motion.matches || !inView || document.hidden) {lastFrame=0;return;}
+        if (!lastFrame || t-lastFrame>26) {
+            if (lastFrame) phase += Math.min(t-lastFrame, 45)*tau/43000;
+            x+=(aimX-x)*.075; y+=(aimY-y)*.075;
+            lastFrame=t; draw();
+        }
+        frame=requestAnimationFrame(play);
+    }
+    function reconcile() {
+        if (motion.matches || !inView || document.hidden) {
+            if (frame) cancelAnimationFrame(frame); frame=0; lastFrame=0;
+            if (motion.matches) {x=y=aimX=aimY=phase=0; draw();}
+        } else if (!frame) frame=requestAnimationFrame(play);
+    }
+    function resizeScene() {
+        const rect=scene.getBoundingClientRect(); width=rect.width; height=rect.height;
+        dpr=Math.min(devicePixelRatio||1,width<540?1.5:2);
+        canvases.forEach((canvas,i)=>{
+            canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+            layers[i].setTransform(dpr,0,0,dpr,0,0);
+        });
+        draw();
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(resizeScene).observe(scene);
+    else window.addEventListener("resize",resizeScene);
+    if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([e])=>{inView=e.isIntersecting;reconcile();},{rootMargin:"40px"}).observe(scene);
+    }
+    scene.addEventListener("pointermove",event=>{
+        if (!fine.matches || motion.matches) return;
+        const rect=scene.getBoundingClientRect();
+        aimX=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width*2-1));
+        aimY=Math.max(-1,Math.min(1,(event.clientY-rect.top)/rect.height*2-1));
+    },{passive:true});
+    scene.addEventListener("pointerleave",()=>{aimX=aimY=0;},{passive:true});
+    document.addEventListener("visibilitychange",reconcile);
+    motion.addEventListener?.("change",reconcile);
+    resizeScene();reconcile();
+
+    document.querySelectorAll(".project-card").forEach(card=>{
+        const reset=()=>["--spot-x","--spot-y","--tilt-x","--tilt-y"].forEach(name=>card.style.removeProperty(name));
+        card.addEventListener("pointermove",event=>{
+            if (!fine.matches || motion.matches) return;
+            const box=card.getBoundingClientRect();
+            const px=(event.clientX-box.left)/box.width,py=(event.clientY-box.top)/box.height;
+            card.style.setProperty("--spot-x",(px*100).toFixed(1)+"%");
+            card.style.setProperty("--spot-y",(py*100).toFixed(1)+"%");
+            card.style.setProperty("--tilt-x",((.5-py)*8).toFixed(1)+"deg");
+            card.style.setProperty("--tilt-y",((px-.5)*10).toFixed(1)+"deg");
+        },{passive:true});
+        card.addEventListener("pointerleave",reset,{passive:true});
+        motion.addEventListener?.("change",reset);
+    });
+})();
 
     </script>
 </body>
